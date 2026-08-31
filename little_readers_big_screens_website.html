@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology, Early Literacy &amp; Young Children</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF5E9;
+    --paper-2:#F4ECDB;
+    --ink:#23303D;
+    --ink-soft:#5A6A78;
+    --coral:#E2643B;
+    --coral-soft:#F6D9CD;
+    --teal:#2C7B72;
+    --teal-soft:#D6E9E5;
+    --marigold:#D9A130;
+    --marigold-soft:#F3E3C1;
+    --plum:#7A4A86;
+    --plum-soft:#E7D9EA;
+    --rule: rgba(35,48,61,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    font-size:17px;
+    line-height:1.62;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0 0 .5em 0;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:.6em;
+  }
+  a{color:inherit;}
+  p{margin:0 0 1em 0;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,245,233,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; max-width:920px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px;
+  }
+  .brand span{color:var(--coral);}
+  nav ul{
+    list-style:none; display:flex; gap:22px; margin:0; padding:0;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  nav a{text-decoration:none; color:var(--ink-soft); border-bottom:2px solid transparent; padding-bottom:3px;}
+  nav a:hover{color:var(--ink); border-color:var(--coral);}
+  @media (max-width:720px){ nav ul{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:76px 0 56px 0; border-bottom:1px solid var(--rule); }
+  .hero h1{ font-size:44px; max-width:12ch; }
+  .hero .lede{ font-size:19px; max-width:62ch; color:var(--ink-soft); }
+  @media (max-width:600px){ .hero h1{font-size:32px;} }
+
+  .shelf-strip{
+    display:flex; gap:6px; margin-top:34px; height:64px;
+  }
+  .shelf-strip .board{
+    flex:1; border-radius:4px 4px 2px 2px;
+    display:flex; align-items:flex-end; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#fff;
+    padding-bottom:8px; text-align:center; opacity:.9;
+  }
+  .shelf-base{ height:8px; background:var(--ink); border-radius:2px; margin-top:2px; opacity:.15;}
+
+  section{ padding:64px 0; border-bottom:1px solid var(--rule); }
+  section:last-of-type{border-bottom:none;}
+  .section-head{ max-width:64ch; margin-bottom:36px; }
+  .section-head h2{ font-size:30px; }
+  .section-head p{ color:var(--ink-soft); font-size:16.5px; }
+
+  /* ---------- Welcome ---------- */
+  .welcome-card{
+    background:var(--paper-2); border-radius:14px; padding:34px 38px;
+    border-left:5px solid var(--coral);
+  }
+
+  /* ---------- Research cards ---------- */
+  .research-grid{ display:grid; gap:16px; }
+  .research-card{
+    display:grid; grid-template-columns:64px 1fr; gap:20px;
+    padding:22px 4px; border-top:1px solid var(--rule);
+  }
+  .research-card:first-child{border-top:none;}
+  .research-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--teal);
+    letter-spacing:.06em; padding-top:4px;
+  }
+  .research-card h3{ font-size:19px; margin-bottom:.35em; }
+  .research-card p{ color:var(--ink-soft); margin-bottom:0; }
+  .cite{ color:var(--ink-soft); font-size:14.5px; font-style:italic; }
+
+  /* ---------- Keep in mind ---------- */
+  .kim-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:680px){ .kim-grid{grid-template-columns:1fr;} }
+  .kim-card{ border-radius:14px; padding:28px 30px; }
+  .kim-card.benefit{ background:var(--teal-soft); }
+  .kim-card.caution{ background:var(--coral-soft); }
+  .kim-card .eyebrow{ margin-bottom:.3em; }
+  .kim-card.benefit .eyebrow{ color:var(--teal); }
+  .kim-card.caution .eyebrow{ color:var(--coral); }
+  .kim-card h3{ font-size:20px; }
+  .kim-card p{ color:var(--ink); opacity:.85; margin-bottom:0; }
+
+  /* ---------- The Bookshelf (age guidelines) ---------- */
+  .bookshelf{ margin-top:6px; }
+  .spines{ display:flex; gap:8px; align-items:flex-end; }
+  .spine{
+    flex:1; cursor:pointer; border:none; color:#fff;
+    border-radius:6px 6px 3px 3px; padding:0;
+    font-family:'IBM Plex Mono', monospace;
+    display:flex; align-items:flex-end; justify-content:center;
+    text-align:center; transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 2px 0 rgba(0,0,0,0.12) inset;
+  }
+  .spine span{ writing-mode:vertical-rl; padding:14px 0; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .spine{ height:132px; }
+  .spine:hover{ transform:translateY(-8px); }
+  .spine.active{ transform:translateY(-14px); box-shadow:0 10px 18px rgba(0,0,0,0.18); }
+  .spine[data-age="infants"]{ background:var(--coral); }
+  .spine[data-age="toddlers"]{ background:#c85030; }
+  .spine[data-age="preschoolers"]{ background:var(--teal); }
+  .spine[data-age="kindergartners"]{ background:var(--marigold); }
+  .spine[data-age="primary"]{ background:var(--plum); }
+  .shelf-ledge{ height:10px; background:var(--ink); opacity:.15; border-radius:3px; margin-top:2px; }
+
+  .age-panel{
+    margin-top:26px; background:var(--paper-2); border-radius:14px;
+    padding:30px 34px; display:none;
+  }
+  .age-panel.show{ display:block; animation:drop .25s ease; }
+  @keyframes drop{ from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);} }
+  .age-panel h3{ font-size:21px; }
+  .age-panel .age-range{ color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; }
+  .age-panel p{ margin-top:14px; margin-bottom:0; }
+
+  /* ---------- Activities ---------- */
+  .activity-groups{ display:flex; flex-direction:column; gap:34px; }
+  .activity-group h3{
+    font-size:15px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase;
+    letter-spacing:.06em; font-weight:500; display:flex; align-items:center; gap:10px;
+  }
+  .swatch{ width:14px; height:14px; border-radius:3px; display:inline-block; }
+  .activity-cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+  @media (max-width:680px){ .activity-cards{grid-template-columns:1fr;} }
+  .activity-card{
+    background:var(--paper-2); border-radius:10px; padding:20px 22px;
+    border-left:4px solid var(--ink);
+  }
+  .activity-card h4{ font-size:16.5px; margin-bottom:.4em; }
+  .activity-card p{ color:var(--ink-soft); margin-bottom:0; font-size:15.5px; }
+
+  /* ---------- Apps ---------- */
+  .guideline-list{ list-style:none; margin:0 0 40px 0; padding:0; display:grid; gap:12px; }
+  .guideline-list li{
+    padding-left:30px; position:relative; color:var(--ink-soft);
+  }
+  .guideline-list li::before{
+    content:"§"; position:absolute; left:0; top:0; color:var(--marigold);
+    font-family:'Fraunces', serif; font-weight:700;
+  }
+  .book-covers{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:760px){ .book-covers{grid-template-columns:1fr;} }
+  .book-cover{
+    border-radius:8px; overflow:hidden; background:var(--paper-2);
+    border:1px solid var(--rule);
+  }
+  .book-cover .spine-top{ height:10px; }
+  .book-cover .cover-body{ padding:22px 22px 24px 22px; }
+  .book-cover h4{ font-size:17.5px; margin-bottom:2px; }
+  .book-cover .ages{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; }
+  .book-cover p{ margin-top:12px; font-size:15px; color:var(--ink-soft); margin-bottom:0;}
+
+  /* ---------- Footer ---------- */
+  footer{ padding:48px 0 70px 0; }
+  footer .eyebrow{ margin-bottom:1em; }
+  .refs{ font-size:13.5px; color:var(--ink-soft); display:grid; gap:10px; }
+  .refs p{ margin:0; }
+
+  /* ---------- Enhanced experience ---------- */
+  :root{
+    --shadow: 0 12px 34px rgba(35,48,61,.08);
+    --shadow-hover: 0 18px 42px rgba(35,48,61,.13);
+  }
+  ::selection{background:var(--coral-soft); color:var(--ink);}
+  :focus-visible{outline:3px solid var(--marigold); outline-offset:4px;}
+  .skip-link{
+    position:fixed; left:16px; top:-60px; z-index:100;
+    background:var(--ink); color:#fff; padding:10px 14px;
+    border-radius:8px; text-decoration:none; font-weight:700;
+  }
+  .skip-link:focus{top:12px;}
+  .reading-progress{
+    position:fixed; top:0; left:0; width:100%; height:3px; z-index:100;
+    background:transparent;
+  }
+  #progress-bar{
+    display:block; width:0; height:100%; background:var(--coral);
+    transition:width .08s linear;
+  }
+  header{box-shadow:0 1px 0 rgba(35,48,61,.02);}
+  .brand{white-space:nowrap;}
+  .hero{
+    min-height:76vh; display:flex; flex-direction:column; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; width:360px; height:360px; border-radius:50%;
+    right:-170px; top:30px; background:var(--coral-soft); opacity:.5; z-index:-1;
+  }
+  .hero h1{font-size:clamp(36px,6vw,62px);}
+  .hero .lede{max-width:68ch;}
+  .shelf-strip .board{transition:transform .2s ease, opacity .2s ease;}
+  .shelf-strip .board:hover{transform:translateY(-5px); opacity:1;}
+  .welcome-card,.kim-card,.age-panel,.book-cover,.activity-card{
+    box-shadow:var(--shadow);
+  }
+  .welcome-card{transition:transform .2s ease, box-shadow .2s ease;}
+  .welcome-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-hover);}
+  .research-card{
+    border-radius:12px; padding:24px 10px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .research-card:hover{background:rgba(244,236,219,.55); transform:translateX(4px);}
+  .kim-card{transition:transform .2s ease, box-shadow .2s ease;}
+  .kim-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-hover);}
+  .activity-card{
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .activity-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-hover);}
+  .book-cover{transition:transform .2s ease, box-shadow .2s ease;}
+  .book-cover:hover{transform:translateY(-5px); box-shadow:var(--shadow-hover);}
+  .guideline-list li::before{font-size:18px;}
+  .age-panel{box-shadow:var(--shadow);}
+  .back-top{
+    position:fixed; right:22px; bottom:22px; z-index:40;
+    width:44px; height:44px; border:0; border-radius:50%;
+    background:var(--ink); color:#fff; font-size:21px; cursor:pointer;
+    opacity:0; transform:translateY(10px); pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    box-shadow:0 8px 20px rgba(35,48,61,.18);
+  }
+  .back-top.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+  footer{background:var(--paper-2); margin-top:0; padding-left:28px; padding-right:28px;}
+  footer .refs{max-width:920px; margin:0 auto;}
+  @media (max-width:720px){
+    .nav-row{padding:12px 18px;}
+    .brand{font-size:16px;}
+    .hero{min-height:auto; padding:58px 0 42px;}
+    .shelf-strip{height:52px; gap:4px;}
+    .shelf-strip .board{font-size:8px; padding-bottom:6px;}
+    section{padding:48px 0;}
+    .welcome-card{padding:26px 24px;}
+    .research-card{grid-template-columns:1fr; gap:6px;}
+    .research-tag{padding-top:0;}
+    footer{padding-left:18px; padding-right:18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+  }
+
+
+  .menu-toggle{
+    display:none; border:1px solid var(--rule); background:var(--paper-2);
+    color:var(--ink); border-radius:8px; padding:8px 11px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    cursor:pointer;
+  }
+  @media (max-width:720px){
+    .menu-toggle{display:block;}
+    #site-nav{
+      position:absolute; left:18px; right:18px; top:58px;
+      background:var(--paper); border:1px solid var(--rule); border-radius:12px;
+      box-shadow:var(--shadow); padding:10px; display:none;
+    }
+    #site-nav.open{display:block;}
+    #site-nav ul{display:flex; flex-direction:column; gap:2px;}
+    #site-nav a{display:block; padding:10px 8px;}
+  }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header>
+  <div class="nav-row">
+    <div class="brand">Little Readers, <span>Big Screens</span></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav">
+      <ul>
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#keepinmind">Keep in Mind</a></li>
+        <li><a href="#ages">Guidelines by Age</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#apps">Apps</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <section class="hero" id="welcome">
+    <span class="eyebrow">A family resource — birth through third grade</span>
+    <h1>Technology, Early Literacy &amp; Young Children</h1>
+    <p class="lede">A shelf of the tools that matter: what the research says, what to watch for,
+      and how to turn screen time into story time — organized by your child's age, from their first
+      months through third grade.</p>
+
+    <div class="shelf-strip" aria-hidden="true">
+      <div class="board" style="background:var(--coral)">INFANTS</div>
+      <div class="board" style="background:#c85030">TODDLERS</div>
+      <div class="board" style="background:var(--teal)">PRESCHOOL</div>
+      <div class="board" style="background:var(--marigold)">KINDER</div>
+      <div class="board" style="background:var(--plum)">GRADES 1–3</div>
+    </div>
+    <div class="shelf-base"></div>
+  </section>
+
+  <section id="welcome-note">
+    <div class="welcome-card">
+      <span class="eyebrow">Welcome</span>
+      <p>Welcome to Technology, Early Literacy &amp; Young Children, a resource created especially
+        for the families in our early learning community! The purpose of this website is to help
+        you feel confident and informed as you make decisions about technology use with your
+        child, from infancy through third grade. Technology and interactive media are part of
+        nearly every family's daily life, and when chosen and used thoughtfully, they can become
+        powerful tools for building early literacy skills such as vocabulary, storytelling, letter
+        recognition, and a love of books and language. As early childhood professionals, our role
+        is to bridge research and practice: we translate what experts recommend about screen time,
+        media quality, and co-viewing into everyday guidance you can use at home, and we partner
+        with you to select high-quality, age-appropriate apps and activities that support, rather
+        than replace, the relationships and hands-on experiences that matter most for young
+        children's development (NAEYC &amp; Fred Rogers Center for Early Learning and Children's
+        Media, 2012b). We hope this website becomes a trusted, go-to source you can return to
+        again and again as your child grows.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-head">
+      <span class="eyebrow">Section 2</span>
+      <h2>In Brief: What Research Says</h2>
+      <p>Five findings worth keeping in your back pocket as you make everyday choices about media
+        and your child.</p>
+    </div>
+    <div class="research-grid">
+
+      <div class="research-card">
+        <div class="research-tag">FINDING&nbsp;01</div>
+        <div>
+          <h3>Technology is a tool, not a teacher — the adult's role still matters most.</h3>
+          <p>The educational value of technology and interactive media depends heavily on how
+            adults use it alongside children, not on the device itself. Co-engagement, such as
+            talking with a child about what is on the screen or reading an e-book together,
+            turns passive screen exposure into an interactive language and literacy experience
+            <span class="cite">(NAEYC &amp; Fred Rogers Center for Early Learning and Children's Media, 2012b)</span>.</p>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">FINDING&nbsp;02</div>
+        <div>
+          <h3>Excessive, passive screen time is linked to changes in brain development and attention.</h3>
+          <p>Heavy, unstructured screen exposure, particularly during infancy and toddlerhood, is
+            associated with differences in the brain areas responsible for language, attention,
+            and impulse control. Passive viewing without adult interaction offers fewer of the
+            back-and-forth exchanges that build these neural pathways
+            <span class="cite">(Cross, n.d.)</span>.</p>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">FINDING&nbsp;03</div>
+        <div>
+          <h3>Excessive screen use is associated with delays in speech and language development.</h3>
+          <p>Pediatric research links high amounts of screen time in toddlers, especially
+            unsupervised or background media, with delays in expressive and receptive language.
+            Face-to-face conversation and shared reading remain the strongest predictors of
+            healthy language growth in the earliest years
+            <span class="cite">(Gellner, 2023)</span>.</p>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">FINDING&nbsp;04</div>
+        <div>
+          <h3>Overuse of tech devices carries physical and behavioral risks alongside cognitive ones.</h3>
+          <p>Beyond effects on literacy and language, overreliance on tablets, phones, and screens
+            can contribute to sleep disruption, reduced physical activity, eyestrain, and
+            behavioral difficulties in young children — reinforcing the importance of balance and
+            moderation in a daily routine
+            <span class="cite">(Chumari, n.d.)</span>.</p>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">FINDING&nbsp;05</div>
+        <div>
+          <h3>High-quality, interactive media designed for literacy can support skill-building.</h3>
+          <p>Well-designed educational media, such as digital storybooks with read-along features
+            and phonics apps, can reinforce vocabulary, phonological awareness, and comprehension
+            when content is age-appropriate and paired with adult guidance
+            <span class="cite">(Linebarger et al., n.d.)</span>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="keepinmind">
+    <div class="section-head">
+      <span class="eyebrow">Section 3</span>
+      <h2>Keep in Mind …</h2>
+      <p>Every tool cuts both ways. Here's the balance to hold in mind.</p>
+    </div>
+    <div class="kim-grid">
+      <div class="kim-card benefit">
+        <span class="eyebrow">Benefit</span>
+        <h3>Technology can extend and enrich literacy experiences when used intentionally.</h3>
+        <p>When families select high-quality apps, e-books, and educational programs and engage
+          with their child during use, technology can reinforce letter sounds, expand vocabulary,
+          and spark storytelling in ways that complement traditional books and conversation.
+          Interactive features like read-aloud narration or vocabulary pop-ups can be especially
+          helpful for reinforcing new words <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012b)</span>.</p>
+      </div>
+      <div class="kim-card caution">
+        <span class="eyebrow">Caution</span>
+        <h3>Passive or excessive screen time can crowd out the interactions young children need most.</h3>
+        <p>Because young children learn language and early literacy skills primarily through
+          relationships, conversation, and play, too much unsupervised or background screen time
+          can reduce those formative interactions and has been linked to speech delays and
+          attention difficulties <span class="cite">(Cross, n.d.; Gellner, 2023)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ages">
+    <div class="section-head">
+      <span class="eyebrow">Section 4</span>
+      <h2>Technology: How Much? What Kind?</h2>
+      <p>Pull a book off the shelf: tap an age group below for screen-time, device, and media
+        guidance specific to that stage.</p>
+    </div>
+
+    <div class="bookshelf">
+      <div class="spines">
+        <button class="spine active" data-age="infants"><span>Infants · 0–12mo</span></button>
+        <button class="spine" data-age="toddlers"><span>Toddlers · 1–2yr</span></button>
+        <button class="spine" data-age="preschoolers"><span>Preschool · 3–4yr</span></button>
+        <button class="spine" data-age="kindergartners"><span>Kinder · 5yr</span></button>
+        <button class="spine" data-age="primary"><span>Grades 1–3 · 6–8yr</span></button>
+      </div>
+      <div class="shelf-ledge"></div>
+
+      <div class="age-panel show" data-panel="infants">
+        <span class="age-range">Birth to 12 months</span>
+        <h3>Infants</h3>
+        <p>Direct screen media is discouraged for infants; the primary source of language and
+          literacy stimulation should be face-to-face talk, singing, and shared board-book
+          reading with a caregiver. If screens are present at all, live video-chatting with a
+          trusted family member is the only interaction generally considered appropriate, since
+          it involves real, reciprocal social exchange rather than passive viewing
+          <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012b; Cross, n.d.)</span>.</p>
+      </div>
+
+      <div class="age-panel" data-panel="toddlers">
+        <span class="age-range">1 to 2 years</span>
+        <h3>Toddlers</h3>
+        <p>Toddlers benefit most from very limited, co-viewed screen time paired with rich adult
+          narration. When media is used, keep it brief, high-quality, and always shared with a
+          caregiver who talks about what's happening on screen. Unsupervised or background
+          television has been associated with delayed vocabulary and speech development in this
+          age group <span class="cite">(Gellner, 2023; Chumari, n.d.)</span>.</p>
+      </div>
+
+      <div class="age-panel" data-panel="preschoolers">
+        <span class="age-range">3 to 4 years</span>
+        <h3>Preschoolers</h3>
+        <p>Preschoolers can begin short sessions of intentional, high-quality educational media —
+          generally no more than about one hour a day — focused on interactive storybook apps,
+          phonics games, and content that invites naming, predicting, and talking. Co-viewing and
+          follow-up conversation remain essential for turning screen time into literacy time
+          <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012b; Linebarger et al., n.d.)</span>.</p>
+      </div>
+
+      <div class="age-panel" data-panel="kindergartners">
+        <span class="age-range">5 years</span>
+        <h3>Kindergartners</h3>
+        <p>Kindergartners can handle slightly longer, more independent use of well-chosen literacy
+          apps and programs, but consistent daily limits should still be set as part of a balanced
+          routine that includes reading, active play, and family time. Evaluate media for its
+          literacy value, not just its entertainment appeal
+          <span class="cite">(White, 2023)</span>.</p>
+      </div>
+
+      <div class="age-panel" data-panel="primary">
+        <span class="age-range">6 to 8 years — grades 1, 2, and 3</span>
+        <h3>First, Second &amp; Third Graders</h3>
+        <p>Technology can play a more active role in independent reading practice, research, and
+          digital storytelling, but families should continue to set consistent daily limits,
+          prioritize educational and literacy-focused content, and stay involved by discussing
+          what their child reads, watches, or creates. Ongoing conversation about online safety
+          and digital citizenship becomes increasingly important at this stage
+          <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012a; White, 2023)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="section-head">
+      <span class="eyebrow">Section 5</span>
+      <h2>Age-Appropriate Ideas for Children &amp; Families</h2>
+      <p>Two easy ways to turn a device into a literacy activity, for every stage.</p>
+    </div>
+
+    <div class="activity-groups">
+
+      <div class="activity-group">
+        <h3><span class="swatch" style="background:var(--coral)"></span>Infants &amp; Toddlers</h3>
+        <div class="activity-cards">
+          <div class="activity-card">
+            <h4>Video-Chat Story Time</h4>
+            <p>Set up a short video call with a grandparent or family member who reads a favorite
+              board book aloud to your child. Because this is a live, reciprocal interaction
+              rather than passive viewing, it gives your infant or toddler the back-and-forth
+              social engagement that builds early language skills, while introducing them to
+              story structure and new vocabulary in a warm, relationship-based way
+              <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012b)</span>.</p>
+          </div>
+          <div class="activity-card">
+            <h4>Co-Viewed Digital Board Books</h4>
+            <p>Choose a simple, high-quality digital board book app and sit with your toddler as
+              you tap through the pages together. Pause to name objects, ask "Where's the dog?",
+              and repeat new words several times, turning the app into a shared conversation
+              rather than something your child watches alone
+              <span class="cite">(Linebarger et al., n.d.)</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-group">
+        <h3><span class="swatch" style="background:var(--teal)"></span>Preschoolers</h3>
+        <div class="activity-cards">
+          <div class="activity-card">
+            <h4>Create a Digital Storybook</h4>
+            <p>Using a simple app or slideshow tool, help your preschooler take photos of family
+              members, pets, or a recent outing, then narrate a short story about each picture.
+              Recording their own voice builds vocabulary, sequencing skills, and pride in their
+              storytelling <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012a)</span>.</p>
+          </div>
+          <div class="activity-card">
+            <h4>Letter Hunt App Time</h4>
+            <p>Choose an interactive phonics or letter-recognition app and play alongside your
+              child for 10–15 minutes, asking them to name letters and sounds they find and
+              connecting them to words around your home. This reinforces letter–sound
+              correspondence, a key preliteracy skill
+              <span class="cite">(Linebarger et al., n.d.)</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-group">
+        <h3><span class="swatch" style="background:var(--marigold)"></span>Kindergartners</h3>
+        <div class="activity-cards">
+          <div class="activity-card">
+            <h4>Record-and-Replay Reading</h4>
+            <p>Have your child read a short, familiar book aloud into a recording app, then play
+              it back together and talk about words they read smoothly or found tricky. Hearing
+              their own voice builds reading confidence and fluency awareness
+              <span class="cite">(White, 2023)</span>.</p>
+          </div>
+          <div class="activity-card">
+            <h4>Interactive Word Games</h4>
+            <p>Use a kindergarten-level sight-word or spelling app for short sessions, then extend
+              the learning offline by having your child find and circle the same words in a book
+              or on a cereal box. Connecting digital practice to real-world print strengthens word
+              recognition <span class="cite">(White, 2023)</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-group">
+        <h3><span class="swatch" style="background:var(--plum)"></span>First, Second &amp; Third Graders</h3>
+        <div class="activity-cards">
+          <div class="activity-card">
+            <h4>Digital Research Project</h4>
+            <p>Help your child pick a topic they're curious about — sharks, space, anything — and
+              use a few child-safe websites or an encyclopedia app together to find three new
+              facts, which they then write up as a short report. This builds research skills,
+              comprehension, and informational writing
+              <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012a)</span>.</p>
+          </div>
+          <div class="activity-card">
+            <h4>Family Podcast or Book Talk</h4>
+            <p>Record a short audio "book talk" where your child shares their opinion of a book
+              they just finished, as if reviewing it for a friend. This builds comprehension, oral
+              language, and the confidence to express ideas about texts
+              <span class="cite">(White, 2023)</span>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="section-head">
+      <span class="eyebrow">Section 6</span>
+      <h2>Great Apps for Young Children</h2>
+      <p>What to look for, and where to start.</p>
+    </div>
+
+    <ul class="guideline-list">
+      <li>Look for interactivity that requires thinking, not just tapping: the best apps ask
+        children to predict, problem-solve, or create rather than simply swipe to the next screen
+        <span class="cite">(Buckleitner, n.d.-a)</span>.</li>
+      <li>Choose apps free of ads, in-app purchases, and unrelated pop-ups, since these features
+        distract from learning and can confuse or upset young children
+        <span class="cite">(Buckleitner, n.d.)</span>.</li>
+      <li>Match the app's content and pace to your child's age and skill level, favoring
+        open-ended exploration over drill-and-repeat formats for the youngest learners
+        <span class="cite">(Buckleitner, n.d.-a)</span>.</li>
+      <li>Prioritize apps that connect to real-world literacy skills — letter sounds, vocabulary,
+        storytelling — so screen time reinforces what your child is learning through books and
+        everyday conversation <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012b)</span>.</li>
+    </ul>
+
+    <div class="book-covers">
+      <div class="book-cover">
+        <div class="spine-top" style="background:var(--coral)"></div>
+        <div class="cover-body">
+          <span class="ages">Toddler – Kindergarten</span>
+          <h4>Endless Alphabet</h4>
+          <p>Introduces letters and vocabulary through playful animations in which children drag
+            wiggling letters into place to build a word, then watch a short definition animation
+            — directly supporting letter recognition, phonics, and vocabulary growth
+            <span class="cite">(Buckleitner, n.d.-a)</span>.</p>
+        </div>
+      </div>
+      <div class="book-cover">
+        <div class="spine-top" style="background:var(--teal)"></div>
+        <div class="cover-body">
+          <span class="ages">Preschool – Early Primary</span>
+          <h4>Todo Reading</h4>
+          <p>Uses systematic phonics activities — blending sounds, matching letters, reading
+            simple sentences — to build early decoding skills, and works well as a supplement to
+            school-based reading instruction <span class="cite">(Buckleitner, n.d.)</span>.</p>
+        </div>
+      </div>
+      <div class="book-cover">
+        <div class="spine-top" style="background:var(--plum)"></div>
+        <div class="cover-body">
+          <span class="ages">Preschool – Grade 3</span>
+          <h4>Epic!</h4>
+          <p>A large library of read-along and read-to-me books organized by age and interest,
+            supporting independent reading practice and vocabulary exposure — especially when
+            families discuss the stories together afterward
+            <span class="cite">(NAEYC &amp; Fred Rogers Center, 2012a)</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="sources">
+    <span class="eyebrow">Sources</span>
+    <div class="refs">
+      <p>Buckleitner, W. (n.d.). Tips on tablets and apps for the early childhood classroom. NAEYC. https://www.naeyc.org/our-work/families/tips-tablets-and-apps-early-childhood-classroom</p>
+      <p>Buckleitner, W. (n.d.-a). Selecting apps to support children's learning. NAEYC. https://www.naeyc.org/our-work/families/selecting-apps-support-children</p>
+      <p>Chumari, A. (n.d.). Children and tech devices: What are the dangers? HealthXchange. https://www.healthxchange.sg/children/parenting-tips/children-tech-devices-dangers</p>
+      <p>Cross, J. F. (n.d.). What does too much screen time do to children's brains? New York Presbyterian Health Matters. https://healthmatters.nyp.org/what-does-too-much-screen-time-do-to-childrens-brains/</p>
+      <p>Gellner, C. (Host). (2023, November 12). Screen time and speech delays in toddlers [Audio podcast episode]. In Healthy Kids Zone. University of Utah Health. https://healthcare.utah.edu/the-scope/kids-zone/all/2023/11/screen-time-and-speech-delays-toddlers</p>
+      <p>Linebarger, D., Guernsey, L., &amp; Lewis, M. (n.d.). Educational media: Screen time and literacy [Multimedia]. Reading Rockets.</p>
+      <p>National Association for the Education of Young Children and the Fred Rogers Center for Early Learning and Children's Media at Saint Vincent College. (2012a). Selected examples of effective classroom practice involving technology tools and interactive media. NAEYC. https://www.naeyc.org/sites/default/files/globally-shared/downloads/PDFs/resources/topics/PS_technology_Examples.pdf</p>
+      <p>National Association for the Education of Young Children and the Fred Rogers Center for Early Learning and Children's Media at Saint Vincent College. (2012b). Technology and interactive media as tools in early childhood programs serving children from birth through age 8. NAEYC. https://www.naeyc.org/sites/default/files/globally-shared/downloads/PDFs/resources/topics/PS_technology_WEB.pdf</p>
+      <p>White, P. (2023, February 14). Why should teachers use tech tools to sharpen literacy skills? eLearning Industry. https://elearningindustry.com/why-should-teachers-use-tech-tools-to-sharpen-literacy-skills</p>
+    </div>
+  </footer>
+</main>
+
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+  const spines = document.querySelectorAll('.spine');
+  const panels = document.querySelectorAll('.age-panel');
+
+  spines.forEach(spine => {
+    spine.addEventListener('click', () => {
+      const age = spine.getAttribute('data-age');
+      spines.forEach(s => s.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('show'));
+      spine.classList.add('active');
+      const panel = document.querySelector('.age-panel[data-panel="' + age + '"]');
+      if (panel) panel.classList.add('show');
+    });
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const siteNav = document.getElementById('site-nav');
+
+  if (menuToggle && siteNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    siteNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const progressBar = document.getElementById('progress-bar');
+  const backTop = document.getElementById('backTop');
+
+  function updateScrollUI() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progressBar.style.width = progress + '%';
+    backTop.classList.toggle('show', window.scrollY > 500);
+  }
+
+  window.addEventListener('scroll', updateScrollUI, {passive:true});
+  updateScrollUI();
+
+  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+
+</body>
+</html>
